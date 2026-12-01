@@ -1,6 +1,6 @@
 # HackMate
 
-HackMate 是一个面向黑客松现场组队的本地 Web 应用。用户可以浏览组队公告、创建队伍、提交加入申请，队长可以审核申请、管理成员并完成组队。
+HackMate 是一个面向黑客松现场组队的本地 Web 应用。用户可以浏览组队公告、创建队伍、提交加入申请，队长可以审核申请、管理成员并完成组队。本项目是一个教学项目，用来演示如何使用 agent 进行软件产品开发。开发过程参见文档 `docs/开发过程.md`。
 
 ## 已实现功能
 
@@ -18,11 +18,6 @@ HackMate 是一个面向黑客松现场组队的本地 Web 应用。用户可以
 - 默认头像、桌面端设计。
 
 附件上传、头像上传、用户资料编辑、成员主动退出、转让队长、站内聊天等功能不在本阶段范围内。
-
-## 技术栈
-
-- 后端：Python、FastAPI、SQLite、uv
-- 前端：React、Vite、TypeScript、Tailwind CSS、shadcn/ui 风格组件、lucide-react
 
 ## 本地启动
 
@@ -91,20 +86,3 @@ HACKMATE_SEED=0 uv run uvicorn app.main:app --reload --port 8000
 ```
 
 可通过 `HACKMATE_DB=/path/to/hackmate.db` 指定数据库文件位置。
-
-## 目录
-
-```
-backend/
-  app/
-    main.py        # FastAPI 路由和业务逻辑
-    database.py    # SQLite 表结构、连接和演示数据
-    schemas.py     # 请求校验模型
-frontend/
-  src/
-    pages/         # 广场、登录、创建队伍、队伍详情、我的队伍
-    components/    # 布局、队伍卡片、审核面板、表单和 ui 组件
-    contexts/      # 登录状态
-    lib/           # API 客户端与工具函数
-docs/              # 产品需求与设计文档
-```
