@@ -84,7 +84,6 @@
 
         --p5-ink: #0f766e;
         --p5-bg: #f0fdfa;
-        --p5-border: #99f6e4;
 
         --fix-ink: #b91c1c;
         --fix-bg: #fef2f2;
@@ -594,10 +593,24 @@
         box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
       }
 
-      /* ================= SLIDE 02: FIVE PHASES ================= */
+      /* ================= SLIDE 02: FOUR PHASES ================= */
       .phase-deck {
         display: grid;
         gap: 1.25rem;
+      }
+
+      .next-version {
+        margin-block-start: 1.25rem;
+        padding: clamp(1.5rem, 2.6vw, 2.15rem);
+        border: 1px solid var(--border);
+        border-radius: var(--r-card);
+        background: var(--bg-mist);
+      }
+
+      .next-version h3 {
+        margin-block-end: 0.5rem;
+        font-size: clamp(1.35rem, 1.15rem + 0.55vw, 1.7rem);
+        line-height: 1.2;
       }
 
       .phase-row {
@@ -623,7 +636,6 @@
       .phase-row[data-phase="2"] { --phase-accent: var(--p2-ink); --phase-tint: var(--p2-bg); --phase-ring: var(--p2-border); }
       .phase-row[data-phase="3"] { --phase-accent: var(--p3-ink); --phase-tint: var(--p3-bg); --phase-ring: var(--p3-border); }
       .phase-row[data-phase="4"] { --phase-accent: var(--p4-ink); --phase-tint: var(--p4-bg); --phase-ring: var(--p4-border); }
-      .phase-row[data-phase="5"] { --phase-accent: var(--p5-ink); --phase-tint: var(--p5-bg); --phase-ring: var(--p5-border); }
 
       .phase-index-col {
         display: flex;
@@ -641,12 +653,6 @@
         font-variant-numeric: tabular-nums;
       }
 
-      .phase-time {
-        font-family: var(--font-mono);
-        font-size: 0.875rem;
-        font-weight: 600;
-        color: var(--ink-3);
-      }
 
       .phase-role-pill {
         display: inline-flex;
@@ -668,15 +674,6 @@
         font-weight: 800;
         line-height: 1.2;
         letter-spacing: -0.025em;
-      }
-
-      .phase-mission-label {
-        margin-block-start: 0.75rem;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--ink-3);
       }
 
       .phase-mission-text {
@@ -839,8 +836,7 @@
       .flow-svg[data-active-phase="1"] .phase-group:not([data-phase="1"]),
       .flow-svg[data-active-phase="2"] .phase-group:not([data-phase="2"]),
       .flow-svg[data-active-phase="3"] .phase-group:not([data-phase="3"]),
-      .flow-svg[data-active-phase="4"] .phase-group:not([data-phase="4"]),
-      .flow-svg[data-active-phase="5"] .phase-group:not([data-phase="5"]) {
+      .flow-svg[data-active-phase="4"] .phase-group:not([data-phase="4"]) {
         opacity: 0.2;
       }
 
@@ -1859,7 +1855,7 @@
       <nav class="deck-nav" aria-label="幻灯片章节">
         <ul>
           <li><a href="#slide-1" data-slide-link="slide-1" aria-current="location"><span class="deck-nav-num">01</span>封面</a></li>
-          <li><a href="#slide-2" data-slide-link="slide-2"><span class="deck-nav-num">02</span>五阶段</a></li>
+          <li><a href="#slide-2" data-slide-link="slide-2"><span class="deck-nav-num">02</span>四阶段</a></li>
           <li><a href="#slide-3" data-slide-link="slide-3"><span class="deck-nav-num">03</span>开发流程</a></li>
           <li><a href="#slide-4" data-slide-link="slide-4"><span class="deck-nav-num">04</span>文档契约</a></li>
           <li><a href="#slide-5" data-slide-link="slide-5"><span class="deck-nav-num">05</span>提交轨迹</a></li>
@@ -1896,25 +1892,19 @@
             <span class="cover-h1-sub">HackMate 的 AI 协同开发流程</span>
           </h1>
 
-          <div class="chain-ribbon" aria-label="核心工作链">
-            <span class="chain-node">需求澄清</span>
+          <div class="chain-ribbon" aria-label="四个开发阶段">
+            <span class="chain-node">产品规划</span>
             <span class="chain-arrow" aria-hidden="true">→</span>
-            <span class="chain-node">AI 评审</span>
+            <span class="chain-node">产品设计</span>
             <span class="chain-arrow" aria-hidden="true">→</span>
-            <span class="chain-node">人工决策</span>
+            <span class="chain-node">开发实现</span>
             <span class="chain-arrow" aria-hidden="true">→</span>
-            <span class="chain-node">规格冻结</span>
-            <span class="chain-arrow" aria-hidden="true">→</span>
-            <span class="chain-node">全栈实现</span>
-            <span class="chain-arrow" aria-hidden="true">→</span>
-            <span class="chain-node">测试闭环</span>
-            <span class="chain-arrow" aria-hidden="true">→</span>
-            <span class="chain-node">修复交付</span>
+            <span class="chain-node">测试验收</span>
           </div>
 
           <div class="cover-footer">
             <a class="cover-cta" href="#slide-2">
-              <span>进入下一节：五个开发阶段</span>
+              <span>查看四个开发阶段</span>
               <span aria-hidden="true">↓</span>
             </a>
           </div>
@@ -1923,191 +1913,144 @@
     </section>
 
     <!-- =================================================================
-         SLIDE 02 · FIVE PHASES (CLEAR MISSION, TASKS, ARTIFACTS)
+         SLIDE 02 · FOUR PHASES (CLEAR MISSION, TASKS, ARTIFACTS)
          ================================================================= -->
     <section class="slide slide--studio" id="slide-2" data-slide-index="2">
       <div class="slide-inner">
         <div class="slide-rail">
           <span class="slide-rail-left">
             <span class="slide-num-pill">02 / 08</span>
-            <span>FIVE PHASES</span>
+            <span>FOUR PHASES</span>
           </span>
           <span>全景拆解 · 每个阶段干什么</span>
         </div>
 
         <div class="slide-head">
-          <h2 class="slide-title">五个开发阶段：目标、任务与产出</h2>
+          <h2 class="slide-title">四个开发阶段</h2>
           <p class="slide-lead">
-            把模糊创意拆成五个边界清晰的阶段——每个阶段解决一类核心不确定性，并留下可核验的仓库产物。
+            <strong>开工准备</strong>　创建工作区和 Git 仓库，检查开发环境，用 <code>AGENTS.md</code> 告诉 Agent 项目约定和文档位置。
           </p>
         </div>
 
         <ol class="phase-deck" role="list">
-          <!-- Phase 01 -->
           <li class="phase-row reveal-item" data-phase="1">
             <div class="phase-index-col">
               <span class="phase-big-num">01</span>
-              <span class="phase-time">08:53 – 09:47</span>
-              <span class="phase-role-pill">人提想法 · AI 评审 · 人拍板</span>
+              <span class="phase-role-pill">人提想法 · Agent 评审 · 人定范围</span>
             </div>
 
             <div class="phase-mission-col">
-              <h3>需求定义</h3>
-              <div class="phase-mission-label">这个阶段干啥的</div>
-              <p class="phase-mission-text">
-                把脑中模糊的产品创意写成清晰起点，让 AI 提前暴露隐含的设计盲区，并由人逐项敲定业务规则与不做项。
-              </p>
+              <h3>产品规划</h3>
+              <p class="phase-mission-text">给谁用？解决什么问题？这版做到哪里？</p>
             </div>
 
             <div class="phase-tasks-col">
               <div class="phase-tasks-col-label">主要任务</div>
               <ul class="phase-task-list" role="list">
-                <li>建立最小仓库骨架并编写 <code>AGENTS.md</code>，锁定技术栈、目录结构及本阶段范围（明确排除附件/音视频上传）。</li>
-                <li>编写 <code>docs/idea.md</code>，落地黑客松现场组队的用户故事、核心页面与开发期登录约定。</li>
-                <li>让 AI（DSH）从使用者视角评审 Idea，找出 8 个 P0 + 3 个 P1 设计缺口，再由人填写【我的回答】完成决策。</li>
+                <li>把现场组队的用户、场景和初始想法写进 <code>idea.md</code>。</li>
+                <li>让 Agent 从用户视角发现缺口，由人确认优先级。</li>
+                <li>确定本版覆盖找队、建队、申请和审核，附件上传留到后续。</li>
               </ul>
             </div>
 
             <div class="phase-outputs">
-              <div class="phase-outputs-label">关键产出</div>
-              <span class="artifact-chip">AGENTS.md</span>
+              <div class="phase-outputs-label">完成标志</div>
+              <p class="phase-mission-text">目标用户、核心流程和本版范围已明确。</p>
               <span class="artifact-chip">docs/idea.md</span>
-              <span class="artifact-chip">docs/draft.md</span>
             </div>
           </li>
 
-          <!-- Phase 02 -->
           <li class="phase-row reveal-item" data-phase="2">
             <div class="phase-index-col">
               <span class="phase-big-num">02</span>
-              <span class="phase-time">10:00 – 10:12</span>
-              <span class="phase-role-pill">AI 整理收敛 · 人冻结基线</span>
+              <span class="phase-role-pill">Agent 整理 · 人确认规则</span>
             </div>
 
             <div class="phase-mission-col">
-              <h3>规格冻结</h3>
-              <div class="phase-mission-label">这个阶段干啥的</div>
-              <p class="phase-mission-text">
-                清除多轮讨论中的冲突与待定项，把产品需求与视觉规范固化为 AI 编程前的唯一“施工图纸”。
-              </p>
+              <h3>产品设计</h3>
+              <p class="phase-mission-text">用户怎么操作？系统怎样响应？界面长什么样？</p>
             </div>
 
             <div class="phase-tasks-col">
               <div class="phase-tasks-col-label">主要任务</div>
               <ul class="phase-task-list" role="list">
-                <li>整理人工回答与多轮讨论结论，输出无待确认项的整合版关键设计 <code>docs/draft-edited.md</code>。</li>
-                <li>同步更新 <code>AGENTS.md</code> 文档索引，声明 <code>draft-edited.md</code> 为唯一设计基线、旧 <code>draft.md</code> 不再参考。</li>
-                <li>将设计基线转为 <code>docs/prd.md</code>（页面清单、权限矩阵、12 条验收标准），并引入 <code>DESIGN.md</code> 视觉规范。</li>
+                <li>在 <code>draft-edited.md</code> 中明确申请、审核、名额和联系方式可见规则。</li>
+                <li>把页面、用户流程、权限和验收标准写入 <code>prd.md</code>。</li>
+                <li>在 <code>DESIGN.md</code> 中记录视觉风格和组件规范。</li>
               </ul>
             </div>
 
             <div class="phase-outputs">
-              <div class="phase-outputs-label">关键产出</div>
+              <div class="phase-outputs-label">完成标志</div>
+              <p class="phase-mission-text">Agent 可以按文档开发，人知道怎样判定通过。</p>
               <span class="artifact-chip">docs/draft-edited.md</span>
               <span class="artifact-chip">docs/prd.md</span>
               <span class="artifact-chip">DESIGN.md</span>
             </div>
           </li>
 
-          <!-- Phase 03 -->
           <li class="phase-row reveal-item" data-phase="3">
             <div class="phase-index-col">
               <span class="phase-big-num">03</span>
-              <span class="phase-time">10:36 – 11:08</span>
-              <span class="phase-role-pill">AI 一次生成 · 人走查微调</span>
+              <span class="phase-role-pill">Agent 开发与自测</span>
             </div>
 
             <div class="phase-mission-col">
-              <h3>AI 全栈实现</h3>
-              <div class="phase-mission-label">这个阶段干啥的</div>
-              <p class="phase-mission-text">
-                在上下文完整、规则冻结的前提下，让 AI 一次性构建出可运行的前后端 MVP，再通过人工体验做聚焦打磨。
-              </p>
+              <h3>开发实现</h3>
+              <p class="phase-mission-text">怎么把设计变成可运行的产品？</p>
             </div>
 
             <div class="phase-tasks-col">
               <div class="phase-tasks-col-label">主要任务</div>
               <ul class="phase-task-list" role="list">
-                <li>AI 严格对照 PRD 与 DESIGN 规范，一次交付 FastAPI + SQLite 后端与 React + Vite + TypeScript 前端代码。</li>
-                <li>跑通登录、组队广场、创建队伍、提交申请、队长审核、我的队伍等核心 MVP 闭环。</li>
-                <li>人工启动应用进行页面走查，定位导航栏重复登录入口等体验细节，让 AI 做小范围聚焦修改。</li>
+                <li>让 Agent 依据项目文档实现前后端并自测。</li>
+                <li>范围清楚的小项目可以直接开工，复杂项目可以先拆里程碑。</li>
               </ul>
             </div>
 
             <div class="phase-outputs">
-              <div class="phase-outputs-label">关键产出</div>
-              <span class="artifact-chip">backend/ (FastAPI)</span>
-              <span class="artifact-chip">frontend/ (React)</span>
-              <span class="artifact-chip">可运行 MVP</span>
+              <div class="phase-outputs-label">完成标志</div>
+              <p class="phase-mission-text">应用能在本地启动，核心流程可以完整演示。</p>
+              <span class="artifact-chip">backend/</span>
+              <span class="artifact-chip">frontend/</span>
+              <span class="artifact-chip">README.md</span>
             </div>
           </li>
 
-          <!-- Phase 04 -->
           <li class="phase-row reveal-item" data-phase="4">
             <div class="phase-index-col">
               <span class="phase-big-num">04</span>
-              <span class="phase-time">12:52 – 13:37</span>
-              <span class="phase-role-pill">系统测试 · 修复 · 回归</span>
+              <span class="phase-role-pill">Agent 测试与修复 · 人复核</span>
             </div>
 
             <div class="phase-mission-col">
-              <h3>验证闭环</h3>
-              <div class="phase-mission-label">这个阶段干啥的</div>
-              <p class="phase-mission-text">
-                不靠“自己点两下没报错”验收，而是用结构化用例全面实测、揪出高危并发缺陷并完成修复与回归验证。
-              </p>
+              <h3>测试验收</h3>
+              <p class="phase-mission-text">怎样确认产品达标，以及问题确实修好了？</p>
             </div>
 
             <div class="phase-tasks-col">
               <div class="phase-tasks-col-label">主要任务</div>
               <ul class="phase-task-list" role="list">
-                <li>依据 PRD 设计 <code>docs/test-cases.md</code>，覆盖主流程、权限安全、UI、非功能及阶段外功能反向检查。</li>
-                <li>执行 API、Playwright E2E、并发、安全与工程构建测试，暴露并定位 <strong>S2：并发重复申请</strong> 缺陷。</li>
-                <li>落地部分唯一索引 + <code>BEGIN IMMEDIATE</code> 事务串行化 + 旧库迁移，完成并发 30/30 复验与报告更新。</li>
+                <li>根据 PRD 执行测试，人复核建队、申请和审核等关键场景。</li>
+                <li>把操作步骤、实际结果和期望结果反馈给 Agent。修改后重跑原用例，并复测相关流程。</li>
+                <li>规则没定清楚时，回到产品设计，由人确认并更新 PRD，再实现和复测。</li>
               </ul>
             </div>
 
             <div class="phase-outputs">
-              <div class="phase-outputs-label">关键产出</div>
+              <div class="phase-outputs-label">完成标志</div>
+              <p class="phase-mission-text">核心用例通过，阻塞缺陷已修复并复测。</p>
               <span class="artifact-chip">docs/test-cases.md</span>
-              <span class="artifact-chip">S2 并发修复补丁</span>
-              <span class="artifact-chip">30/30 并发回归</span>
-            </div>
-          </li>
-
-          <!-- Phase 05 -->
-          <li class="phase-row reveal-item" data-phase="5">
-            <div class="phase-index-col">
-              <span class="phase-big-num">05</span>
-              <span class="phase-time">13:37+</span>
-              <span class="phase-role-pill">标准验收 · 沉淀交付基线</span>
-            </div>
-
-            <div class="phase-mission-col">
-              <h3>交付与迭代</h3>
-              <div class="phase-mission-label">这个阶段干啥的</div>
-              <p class="phase-mission-text">
-                以客观退出标准结束本阶段开发，同步沉淀运行说明、测试结论与已知非阻塞问题，为后续迭代留好入口。
-              </p>
-            </div>
-
-            <div class="phase-tasks-col">
-              <div class="phase-tasks-col-label">主要任务</div>
-              <ul class="phase-task-list" role="list">
-                <li>核对退出标准（P0 100% 通过、无未关闭 S1/S2、P1 ≥ 95%），确认仅留 1 个非阻塞 S4 视觉项即可收口。</li>
-                <li>同步更新 <code>README.md</code> 与完整测试报告 <code>docs/test-report-2026-11-26.md</code>。</li>
-                <li>形成文档、代码、测试与 Git 证据一致的可持续迭代 MVP 基线。</li>
-              </ul>
-            </div>
-
-            <div class="phase-outputs">
-              <div class="phase-outputs-label">关键产出</div>
-              <span class="artifact-chip">README.md</span>
-              <span class="artifact-chip">test-report-2026-11-26.md</span>
-              <span class="artifact-chip">可继续迭代 MVP</span>
+              <span class="artifact-chip">测试报告</span>
             </div>
           </li>
         </ol>
+
+        <aside class="next-version" aria-labelledby="next-version-heading">
+          <h3 id="next-version-heading">开始下一版</h3>
+          <p class="phase-mission-text">以已验收版本为起点。新增场景或调整范围，回到产品规划。范围已定的小功能，从产品设计开始。</p>
+          <p class="phase-mission-text">例如，下一版要支持附件上传，先确定谁能上传、谁能查看。Agent 实现后，测试新功能并复测受影响的旧流程。</p>
+        </aside>
       </div>
     </section>
 
@@ -2127,7 +2070,7 @@
         <div class="slide-head">
           <h2 class="slide-title">一张图看懂全流程与阶段归属</h2>
           <p class="slide-lead">
-            左侧浅色大括号与虚线框标注五个阶段，中间实线展示主流程，右侧红色虚线表示测试未达标后的修复回归闭环。课堂讲解时可点击下方阶段按钮聚焦高亮。
+            完成开工准备后，沿四个阶段推进。测试发现影响验收的问题时，按右侧路线修复和复测。点击阶段按钮可聚焦对应步骤。
           </p>
         </div>
 
@@ -2136,23 +2079,19 @@
             <button class="filter-pill" type="button" data-flow-filter="all" aria-pressed="true">全部阶段</button>
             <button class="filter-pill" type="button" data-flow-filter="1" aria-pressed="false">
               <span class="swatch" style="background:#eef2ff;border-color:#c7d2fe" aria-hidden="true"></span>
-              <span>01 需求定义</span>
+              <span>01 产品规划</span>
             </button>
             <button class="filter-pill" type="button" data-flow-filter="2" aria-pressed="false">
               <span class="swatch" style="background:#f5f3ff;border-color:#ddd6fe" aria-hidden="true"></span>
-              <span>02 规格冻结</span>
+              <span>02 产品设计</span>
             </button>
             <button class="filter-pill" type="button" data-flow-filter="3" aria-pressed="false">
               <span class="swatch" style="background:#ecfdf5;border-color:#a7f3d0" aria-hidden="true"></span>
-              <span>03 AI 全栈实现</span>
+              <span>03 开发实现</span>
             </button>
             <button class="filter-pill" type="button" data-flow-filter="4" aria-pressed="false">
               <span class="swatch" style="background:#fffbeb;border-color:#fde68a" aria-hidden="true"></span>
-              <span>04 验证闭环</span>
-            </button>
-            <button class="filter-pill" type="button" data-flow-filter="5" aria-pressed="false">
-              <span class="swatch" style="background:#f0fdfa;border-color:#99f6e4" aria-hidden="true"></span>
-              <span>05 交付与迭代</span>
+              <span>04 测试验收</span>
             </button>
           </div>
 
@@ -2164,9 +2103,9 @@
 
         <figure class="flow-figure">
           <div class="flow-scroll">
-            <svg class="flow-svg" id="process-svg" viewBox="0 0 1272 1896" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
-              <title id="flow-title">HackMate 五阶段开发过程流程图</title>
-              <desc id="flow-desc">按需求定义、规格冻结、AI 全栈实现、验证闭环、交付与迭代五个阶段分组展示的 HackMate 开发流程图，包含测试发现 S2 并发重复申请缺陷后的分析、修复与回归验证回路。</desc>
+            <svg class="flow-svg" id="process-svg" viewBox="0 88 1272 1808" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="flow-title">HackMate 四阶段开发过程流程图</title>
+              <desc id="flow-desc">HackMate 从开工准备到产品规划、产品设计、开发实现、测试验收的流程。测试发现重复申请后进入修复和复测，达到标准后完成本地验收。</desc>
 
               <defs>
                 <marker id="arrow" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
@@ -2203,13 +2142,6 @@
                     font-weight: 750;
                     fill: #475569;
                   }
-                  .phase-span {
-                    font-family: "JetBrains Mono", ui-monospace, monospace;
-                    font-size: 12px;
-                    font-weight: 600;
-                    fill: #94a3b8;
-                  }
-
                   /* High-clarity foreground flow nodes */
                   .node-title {
                     font-family: "General Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -2310,44 +2242,38 @@
                 </style>
               </defs>
 
-              <!-- ===== START CAPSULE ===== -->
+              <!-- Opening preparation -->
               <g filter="url(#node-shadow)">
-                <rect x="351" y="14" width="260" height="54" rx="27" fill="#111216"></rect>
+                <rect x="236" y="108" width="490" height="78" rx="14" fill="#f4f4f5" stroke="#d4d4d8"></rect>
               </g>
-              <text class="cap-title" x="481" y="38" text-anchor="middle">项目启动</text>
-              <text class="cap-sub" x="481" y="57" text-anchor="middle">2026-11-26 · 08:53</text>
+              <circle cx="274" cy="147" r="17" fill="#ffffff" stroke="#d4d4d8"></circle>
+              <text class="node-num" x="274" y="152" text-anchor="middle" fill="#52525b">1</text>
+              <text class="node-title" x="306" y="141">开工准备</text>
+              <text class="node-sub" x="306" y="164">创建工作区 · 检查环境 · Git · AGENTS.md</text>
 
               <!-- ============================================================
-                   PHASE 01 · 需求定义 (Steps 1 - 4)
+                   PHASE 01 · 产品规划 (Steps 2–4)
                    ============================================================ -->
               <g class="phase-group" data-phase="1">
                 <!-- Subtle wireframe enclosure -->
-                <rect class="phase-frame" x="211" y="90" width="540" height="426" rx="22" fill="#f8faff" fill-opacity="0.72" stroke="#d8dff2"></rect>
+                <rect class="phase-frame" x="211" y="194" width="540" height="322" rx="22" fill="#f8faff" fill-opacity="0.72" stroke="#d8dff2"></rect>
                 <!-- Quiet left curly brace & phase label -->
-                <path class="phase-brace" stroke="#c8d3eb" d="M 198 108 C 188 108, 186 116, 186 126 L 186 289 C 186 298, 180 302, 172 303 C 180 304, 186 308, 186 317 L 186 480 C 186 490, 188 498, 198 498"></path>
-                <text class="phase-kicker" x="158" y="281" text-anchor="end">PHASE 01</text>
-                <text class="phase-name" x="158" y="307" text-anchor="end">需求定义</text>
-                <text class="phase-span" x="158" y="328" text-anchor="end">08:53–09:47</text>
+                <path class="phase-brace" stroke="#c8d3eb" d="M 198 212 C 188 212, 186 220, 186 230 L 186 341 C 186 350, 180 354, 172 355 C 180 356, 186 360, 186 369 L 186 480 C 186 490, 188 498, 198 498"></path>
+                <text class="phase-kicker" x="158" y="333" text-anchor="end">PHASE 01</text>
+                <text class="phase-name" x="158" y="359" text-anchor="end">产品规划</text>
 
                 <!-- Internal arrows -->
-                <path class="flow-line" d="M 481 186 V 208" marker-end="url(#arrow)"></path>
                 <path class="flow-line" d="M 481 290 V 312" marker-end="url(#arrow)"></path>
                 <path class="flow-line" d="M 481 394 V 416" marker-end="url(#arrow)"></path>
 
-                <!-- Cards 1..4 -->
+                <!-- Cards 2..4 -->
                 <g filter="url(#node-shadow)">
-                  <rect x="236" y="108" width="490" height="78" rx="14" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.3"></rect>
                   <rect x="236" y="212" width="490" height="78" rx="14" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.3"></rect>
                   <rect x="236" y="316" width="490" height="78" rx="14" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.3"></rect>
                   <rect x="236" y="420" width="490" height="78" rx="14" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.3"></rect>
                 </g>
 
                 <g>
-                  <circle cx="274" cy="147" r="17" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.3"></circle>
-                  <text class="node-num" x="274" y="152" text-anchor="middle" fill="#4338ca">1</text>
-                  <text class="node-title" x="306" y="141">初始化项目</text>
-                  <text class="node-sub" x="306" y="164">建立仓库 · README · AGENTS.md</text>
-
                   <circle cx="274" cy="251" r="17" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.3"></circle>
                   <text class="node-num" x="274" y="256" text-anchor="middle" fill="#4338ca">2</text>
                   <text class="node-title" x="306" y="245">形成初始需求</text>
@@ -2366,14 +2292,13 @@
               </g>
 
               <!-- ============================================================
-                   PHASE 02 · 规格冻结 (Steps 5 - 6)
+                   PHASE 02 · 产品设计 (Steps 5 - 6)
                    ============================================================ -->
               <g class="phase-group" data-phase="2">
                 <rect class="phase-frame" x="211" y="538" width="540" height="218" rx="22" fill="#faf8ff" fill-opacity="0.72" stroke="#e2daf5"></rect>
                 <path class="phase-brace" stroke="#d3c8eb" d="M 198 556 C 188 556, 186 564, 186 574 L 186 633 C 186 642, 180 646, 172 647 C 180 648, 186 652, 186 661 L 186 720 C 186 730, 188 738, 198 738"></path>
                 <text class="phase-kicker" x="158" y="625" text-anchor="end">PHASE 02</text>
-                <text class="phase-name" x="158" y="651" text-anchor="end">规格冻结</text>
-                <text class="phase-span" x="158" y="672" text-anchor="end">10:00–10:12</text>
+                <text class="phase-name" x="158" y="651" text-anchor="end">产品设计</text>
 
                 <path class="flow-line" d="M 481 634 V 656" marker-end="url(#arrow)"></path>
 
@@ -2396,14 +2321,13 @@
               </g>
 
               <!-- ============================================================
-                   PHASE 03 · AI 全栈实现 (Steps 7 - 8)
+                   PHASE 03 · 开发实现 (Steps 7 - 8)
                    ============================================================ -->
               <g class="phase-group" data-phase="3">
                 <rect class="phase-frame" x="211" y="778" width="540" height="218" rx="22" fill="#f6fdf9" fill-opacity="0.75" stroke="#cdeae0"></rect>
                 <path class="phase-brace" stroke="#b9ddd0" d="M 198 796 C 188 796, 186 804, 186 814 L 186 873 C 186 882, 180 886, 172 887 C 180 888, 186 892, 186 901 L 186 960 C 186 970, 188 978, 198 978"></path>
                 <text class="phase-kicker" x="158" y="865" text-anchor="end">PHASE 03</text>
-                <text class="phase-name" x="158" y="891" text-anchor="end">AI 全栈实现</text>
-                <text class="phase-span" x="158" y="912" text-anchor="end">10:36–11:08</text>
+                <text class="phase-name" x="158" y="891" text-anchor="end">开发实现</text>
 
                 <path class="flow-line" d="M 481 874 V 896" marker-end="url(#arrow)"></path>
 
@@ -2415,26 +2339,25 @@
                 <g>
                   <circle cx="274" cy="835" r="17" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"></circle>
                   <text class="node-num" x="274" y="840" text-anchor="middle" fill="#047857">7</text>
-                  <text class="node-title" x="306" y="829">AI 全栈实现</text>
+                  <text class="node-title" x="306" y="829">开发实现</text>
                   <text class="node-sub" x="306" y="852">FastAPI + SQLite + uv；React + Vite + TypeScript</text>
 
                   <circle cx="274" cy="939" r="17" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"></circle>
                   <text class="node-num" x="274" y="944" text-anchor="middle" fill="#047857">8</text>
-                  <text class="node-title" x="306" y="933">页面走查与聚焦修改</text>
-                  <text class="node-sub" x="306" y="956">导航、登录入口等交互细节优化</text>
+                  <text class="node-title" x="306" y="933">Agent 自测并确认可本地运行</text>
+                  <text class="node-sub" x="306" y="956">整理启动方式，准备交给人验收</text>
                 </g>
               </g>
 
               <!-- ============================================================
-                   PHASE 04 · 验证闭环 (Steps 9 - 12 + Decisions K, N + Repair Loop)
+                   PHASE 04 · 测试验收 (Steps 9–13, including the repair loop)
                    ============================================================ -->
               <g class="phase-group" data-phase="4">
                 <!-- Expanded subtle wireframe embracing test + repair loop -->
-                <rect class="phase-frame" x="211" y="1018" width="1044" height="620" rx="22" fill="#fffcf5" fill-opacity="0.78" stroke="#f0ddbd"></rect>
-                <path class="phase-brace" stroke="#e4cda6" d="M 198 1036 C 188 1036, 186 1044, 186 1054 L 186 1314 C 186 1323, 180 1327, 172 1328 C 180 1329, 186 1333, 186 1342 L 186 1602 C 186 1612, 188 1620, 198 1620"></path>
-                <text class="phase-kicker" x="158" y="1306" text-anchor="end">PHASE 04</text>
-                <text class="phase-name" x="158" y="1332" text-anchor="end">验证闭环</text>
-                <text class="phase-span" x="158" y="1353" text-anchor="end">12:52–13:37</text>
+                <rect class="phase-frame" x="211" y="1018" width="1044" height="858" rx="22" fill="#fffcf5" fill-opacity="0.78" stroke="#f0ddbd"></rect>
+                <path class="phase-brace" stroke="#e4cda6" d="M 198 1036 C 188 1036, 186 1044, 186 1054 L 186 1433 C 186 1442, 180 1446, 172 1447 C 180 1448, 186 1452, 186 1461 L 186 1840 C 186 1850, 188 1858, 198 1858"></path>
+                <text class="phase-kicker" x="158" y="1425" text-anchor="end">PHASE 04</text>
+                <text class="phase-name" x="158" y="1451" text-anchor="end">测试验收</text>
 
                 <!-- Internal arrows -->
                 <path class="flow-line" d="M 481 1114 V 1136" marker-end="url(#arrow)"></path>
@@ -2475,8 +2398,8 @@
 
                   <circle cx="274" cy="1179" r="17" fill="#ffffff" stroke="#fde68a" stroke-width="1.3"></circle>
                   <text class="node-num" x="274" y="1184" text-anchor="middle" fill="#b45309">10</text>
-                  <text class="node-title" x="306" y="1173">测试执行</text>
-                  <text class="node-sub" x="306" y="1196">API · Playwright E2E · 并发 · 安全 · UI/NFR</text>
+                  <text class="node-title" x="306" y="1173">Agent 执行测试，人复核</text>
+                  <text class="node-sub" x="306" y="1196">核对建队、申请和审核等关键场景</text>
                 </g>
 
                 <!-- Decision K -->
@@ -2495,8 +2418,8 @@
                 <g>
                   <circle cx="822" cy="1306" r="16.5" fill="#ffffff" stroke="#fecaca" stroke-width="1.3"></circle>
                   <text class="node-num" x="822" y="1311" text-anchor="middle" fill="#b91c1c">11</text>
-                  <text class="side-title" x="850" y="1300">缺陷分析与修复</text>
-                  <text class="side-sub" x="850" y="1323">唯一索引 · BEGIN IMMEDIATE · 旧库迁移</text>
+                  <text class="side-title" x="850" y="1300">反馈问题，Agent 修复</text>
+                  <text class="side-sub" x="850" y="1323">操作步骤 · 实际结果 · 期望结果</text>
 
                   <circle cx="822" cy="1426" r="16.5" fill="#ffffff" stroke="#fecaca" stroke-width="1.3"></circle>
                   <text class="node-num" x="822" y="1431" text-anchor="middle" fill="#b91c1c">12</text>
@@ -2510,18 +2433,8 @@
                 </g>
                 <text class="decision-title" x="972" y="1552" text-anchor="middle">达到退出标准？</text>
                 <text class="decision-sub" x="972" y="1575" text-anchor="middle">P0 100% · 无 S1/S2</text>
-              </g>
 
-              <!-- ============================================================
-                   PHASE 05 · 交付与迭代 (Step 13 + Done Capsule)
-                   ============================================================ -->
-              <g class="phase-group" data-phase="5">
-                <rect class="phase-frame" x="211" y="1662" width="540" height="214" rx="22" fill="#f5fdfa" fill-opacity="0.78" stroke="#c8ece4"></rect>
-                <path class="phase-brace" stroke="#b3ded5" d="M 198 1680 C 188 1680, 186 1688, 186 1698 L 186 1755 C 186 1764, 180 1768, 172 1769 C 180 1770, 186 1774, 186 1783 L 186 1840 C 186 1850, 188 1858, 198 1858"></path>
-                <text class="phase-kicker" x="158" y="1747" text-anchor="end">PHASE 05</text>
-                <text class="phase-name" x="158" y="1773" text-anchor="end">交付与迭代</text>
-                <text class="phase-span" x="158" y="1794" text-anchor="end">13:37+</text>
-
+                <!-- Local acceptance -->
                 <path class="flow-line" d="M 481 1758 V 1794" marker-end="url(#arrow)"></path>
 
                 <g filter="url(#node-shadow)">
@@ -2531,34 +2444,34 @@
                 <g>
                   <circle cx="274" cy="1719" r="17" fill="#ffffff" stroke="#99f6e4" stroke-width="1.3"></circle>
                   <text class="node-num" x="274" y="1724" text-anchor="middle" fill="#0f766e">13</text>
-                  <text class="node-title" x="306" y="1713">文档与交付收口</text>
-                  <text class="node-sub" x="306" y="1736">README · 测试报告 · 最终提交 · 后续迭代入口</text>
+                  <text class="node-title" x="306" y="1713">确认验收结果</text>
+                  <text class="node-sub" x="306" y="1736">本地运行说明 · 测试报告 · 剩余问题</text>
                 </g>
 
                 <!-- Done capsule -->
                 <g filter="url(#node-shadow)">
                   <rect x="311" y="1798" width="340" height="60" rx="30" fill="#111216"></rect>
                 </g>
-                <text class="cap-title" x="481" y="1823" text-anchor="middle">MVP 交付，可继续迭代</text>
+                <text class="cap-title" x="481" y="1823" text-anchor="middle">本地 MVP 验收完成</text>
                 <text class="cap-sub" x="481" y="1844" text-anchor="middle">151 / 152 通过 · 仅留 1 个 S4</text>
               </g>
 
               <!-- ===== INTER-PHASE CONNECTORS (rendered above phase wireframes for crisp arrows) ===== -->
               <g class="inter-phase-arrow">
-                <path class="flow-line" d="M 481 68 V 104" marker-end="url(#arrow)"></path>
+                <path class="flow-line" d="M 481 186 V 208" marker-end="url(#arrow)"></path>
                 <path class="flow-line" d="M 481 498 V 552" marker-end="url(#arrow)"></path>
                 <path class="flow-line" d="M 481 738 V 792" marker-end="url(#arrow)"></path>
                 <path class="flow-line" d="M 481 978 V 1032" marker-end="url(#arrow)"></path>
-                <!-- Decision N (yes) down and left into Phase 5 Step 13 -->
+                <!-- Decision N (yes) leads to local acceptance -->
                 <path class="flow-line" d="M 972 1614 V 1719 H 730" marker-end="url(#arrow)"></path>
                 <rect class="edge-pill" x="802" y="1705" width="112" height="28" rx="14"></rect>
-                <text class="edge-label-pass" x="858" y="1724" text-anchor="middle">是 · 达标交付</text>
+                <text class="edge-label-pass" x="858" y="1724" text-anchor="middle">是 · 确认验收</text>
               </g>
             </svg>
           </div>
 
           <figcaption class="flow-caption">
-            <span><strong>读图方式：</strong>自上而下按主线推进，进入阶段 04 验证闭环后若发现阻塞缺陷则走右侧修复回归环，达到退出标准后再进入阶段 05 收口交付。</span>
+            <span>没通过验收时，反馈结果，再修复和复测。测试暴露出待定规则时，先回到产品设计。</span>
             <span class="flow-s4-note">提示：最终仅保留 1 个非阻塞 S4 视觉项，P0 全部通过，满足退出标准。</span>
           </figcaption>
         </figure>
@@ -2616,7 +2529,7 @@
           <div class="flow-scroll">
             <svg class="doc-svg" id="doc-svg" viewBox="0 0 1300 778" role="img" aria-labelledby="doc-map-title doc-map-desc" xmlns="http://www.w3.org/2000/svg">
               <title id="doc-map-title">HackMate 文档演进与 AI 上下文契约图</title>
-              <desc id="doc-map-desc">展示 AGENTS.md 作为全局上下文总控，持续约束需求澄清、规格冻结、全栈实现与同源测试四个阶段；展示 docs/idea.md 经 docs/draft.md（后废弃）收敛为唯一设计基线 docs/draft-edited.md，再转写为 docs/prd.md 与 DESIGN.md 同时驱动代码实现与 152 条测试用例，并在测试报告定位 S2 并发缺陷后回修后端并交付 README.md。</desc>
+              <desc id="doc-map-desc">展示 AGENTS.md 作为全局上下文总控，贯穿产品规划、产品设计、开发实现与测试验收四个阶段；展示 docs/idea.md 经 docs/draft.md（后废弃）收敛为唯一设计基线 docs/draft-edited.md，再转写为 docs/prd.md 与 DESIGN.md 同时驱动代码实现与 152 条测试用例，测试报告记录修复与复测结果，README.md 提供本地运行说明。</desc>
 
               <defs>
                 <marker id="doc-arrow" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
@@ -2658,16 +2571,16 @@
 
               <!-- ===== PHASE COLUMN BACKGROUNDS ===== -->
               <rect class="doc-col-frame d-col-frame" x="34" y="152" width="266" height="538" rx="18" fill="#f8faff" stroke="#d8dff2"></rect>
-              <text class="d-col-head" x="52" y="178" fill="#4338ca">PHASE 01 · 需求澄清与评审</text>
+              <text class="d-col-head" x="52" y="178" fill="#4338ca">PHASE 01 · 产品规划</text>
 
               <rect class="doc-col-frame d-col-frame" x="336" y="152" width="286" height="538" rx="18" fill="#faf8ff" stroke="#e2daf5"></rect>
-              <text class="d-col-head" x="354" y="178" fill="#6d28d9">PHASE 02 · 单一真源与规格冻结</text>
+              <text class="d-col-head" x="354" y="178" fill="#6d28d9">PHASE 02 · 产品设计</text>
 
               <rect class="doc-col-frame d-col-frame" x="658" y="152" width="254" height="538" rx="18" fill="#f6fdf9" stroke="#cdeae0"></rect>
-              <text class="d-col-head" x="676" y="178" fill="#047857">PHASE 03 · AI 全栈实现</text>
+              <text class="d-col-head" x="676" y="178" fill="#047857">PHASE 03 · 开发实现</text>
 
               <rect class="doc-col-frame d-col-frame" x="976" y="152" width="270" height="538" rx="18" fill="#fffcf5" stroke="#f0ddbd"></rect>
-              <text class="d-col-head" x="994" y="178" fill="#b45309">PHASE 04–05 · 同源验证与交付</text>
+              <text class="d-col-head" x="994" y="178" fill="#b45309">PHASE 04 · 测试验收</text>
 
               <!-- ===== TOP GOVERNANCE RAIL: AGENTS.md ===== -->
               <g class="doc-node" data-doc-tags="governance build verify" filter="url(#doc-shadow)">
@@ -2854,7 +2767,7 @@
               <g class="doc-node" data-doc-tags="verify" filter="url(#doc-shadow)">
                 <rect x="994" y="566" width="234" height="100" rx="14" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"></rect>
                 <rect x="1008" y="580" width="166" height="22" rx="4" fill="#ffffff" stroke="#99f6e4" stroke-width="1"></rect>
-                <text class="d-badge" x="1091" y="595" text-anchor="middle" fill="#0f766e">交付基线 · 可迭代入口</text>
+                <text class="d-badge" x="1091" y="595" text-anchor="middle" fill="#0f766e">本地运行说明</text>
                 <text class="d-title" x="1008" y="626">README.md</text>
                 <text class="d-sub" x="1008" y="649">启动命令 · 9 演示账号 · 重置方式</text>
               </g>
@@ -2882,7 +2795,7 @@
           </div>
 
           <figcaption class="flow-caption">
-            <span><strong>读图方式：</strong>顶部黑色 <code>AGENTS.md</code> 是全局上下文总控；主体自左向右展示需求从草稿收敛、冻结、编码到测试交付的演进；底部紫线说明测试用例直接由冻结规格派生，不依赖实现代码倒推。</span>
+            <span><strong>读图方式：</strong>顶部黑色 <code>AGENTS.md</code> 是全局上下文总控；四列对应开发阶段。PRD 中的规则和验收标准同时指导代码实现与测试用例。</span>
             <span class="flow-s4-note">核心心法：先清理旧上下文，再让 AI 动手，最后用同源文档验收。</span>
           </figcaption>
         </figure>
@@ -2925,16 +2838,16 @@
         <div class="slide-head">
           <h2 class="slide-title">Git 提交轨迹：真实演进证据</h2>
           <p class="slide-lead">
-            把提交记录按开发阶段分组展开，课堂上可以清晰看到项目节奏——前半程集中澄清和冻结规格，后半程一次成型并完成测试修复闭环。
+            提交按实际发生顺序展示。HackMate 在产品设计时已写好 PRD 验收标准，首版实现后才补齐系统测试用例。
           </p>
         </div>
 
         <div class="git-filter-bar" role="group" aria-label="按阶段筛选提交记录">
           <button class="filter-pill" type="button" data-git-filter="all" aria-pressed="true">显示全部阶段</button>
-          <button class="filter-pill" type="button" data-git-filter="1" aria-pressed="false">01 需求定义</button>
-          <button class="filter-pill" type="button" data-git-filter="2" aria-pressed="false">02 规格冻结</button>
-          <button class="filter-pill" type="button" data-git-filter="3" aria-pressed="false">03 AI 全栈实现</button>
-          <button class="filter-pill" type="button" data-git-filter="4" aria-pressed="false">04 验证与修复闭环</button>
+          <button class="filter-pill" type="button" data-git-filter="1" aria-pressed="false">01 产品规划</button>
+          <button class="filter-pill" type="button" data-git-filter="2" aria-pressed="false">02 产品设计</button>
+          <button class="filter-pill" type="button" data-git-filter="3" aria-pressed="false">03 开发实现</button>
+          <button class="filter-pill" type="button" data-git-filter="4" aria-pressed="false">04 测试验收</button>
         </div>
 
         <div class="git-chapters">
@@ -2942,9 +2855,9 @@
           <div class="git-chapter" data-phase="1">
             <aside class="git-chapter-aside">
               <div class="git-chapter-kicker">PHASE 01</div>
-              <h3>需求定义</h3>
+              <h3>产品规划</h3>
               <div class="git-chapter-time">08:53 – 09:47</div>
-              <p class="git-chapter-summary">先写清初始想法与约束边界，再让 AI 评审挑刺，最后由人逐项拍板关键业务规则。</p>
+              <p class="git-chapter-summary">记录从开工准备到初始想法评审的过程。人工回答帮助明确范围，并为产品设计提供依据。</p>
             </aside>
 
             <ol class="commit-spine" role="list">
@@ -3006,7 +2919,7 @@
           <div class="git-chapter" data-phase="2">
             <aside class="git-chapter-aside">
               <div class="git-chapter-kicker">PHASE 02</div>
-              <h3>规格冻结</h3>
+              <h3>产品设计</h3>
               <div class="git-chapter-time">10:00 – 10:12</div>
               <p class="git-chapter-summary">把分散的问答收口为单一设计基线、完整 PRD 与视觉规范，并显式更新 AI 上下文索引。</p>
             </aside>
@@ -3036,7 +2949,7 @@
                 <div class="commit-head">
                   <time class="commit-time">10:06</time>
                   <span class="commit-tag">PRD</span>
-                  <span class="commit-pivot-badge">规格冻结</span>
+                  <span class="commit-pivot-badge">PRD 已确认</span>
                   <code class="commit-hash">b439f86</code>
                 </div>
                 <h4>使用 DSH 生成 PRD</h4>
@@ -3059,7 +2972,7 @@
           <div class="git-chapter" data-phase="3">
             <aside class="git-chapter-aside">
               <div class="git-chapter-kicker">PHASE 03</div>
-              <h3>AI 全栈实现</h3>
+              <h3>开发实现</h3>
               <div class="git-chapter-time">10:36 – 11:08</div>
               <p class="git-chapter-summary">前期规格清晰后，AI 一次写出完整 MVP；随后人工实机体验，聚焦修整交互细节。</p>
             </aside>
@@ -3092,7 +3005,7 @@
           <div class="git-chapter" data-phase="4">
             <aside class="git-chapter-aside">
               <div class="git-chapter-kicker">PHASE 04</div>
-              <h3>验证与修复闭环</h3>
+              <h3>测试验收</h3>
               <div class="git-chapter-time">12:52 – 13:37</div>
               <p class="git-chapter-summary">先写测试基线，再全链路执行找真 Bug，最后从数据库层彻底修复并完成回归验证。</p>
             </aside>
@@ -3115,7 +3028,7 @@
                   <code class="commit-hash">7972f64</code>
                 </div>
                 <h4>执行测试并输出测试报告</h4>
-                <p>通过 API、Playwright E2E、并发、安全、UI 和工程构建检查，输出 151 / 152 通过的测试报告并定位 S2 并发缺陷。</p>
+                <p>通过 API、Playwright E2E、并发、安全、UI 和工程构建检查，首轮 150 / 152 通过，发现并发重复申请缺陷和一处视觉问题。</p>
               </li>
 
               <li class="commit-item commit-item--fix reveal-item">
@@ -3126,7 +3039,7 @@
                   <code class="commit-hash">d4d7577</code>
                 </div>
                 <h4>修复 S2：并发重复申请</h4>
-                <p>增加部分唯一索引、<code>BEGIN IMMEDIATE</code> 事务串行化与旧库迁移，并完成 30/30 并发复验和报告更新。</p>
+                <p>增加部分唯一索引、<code>BEGIN IMMEDIATE</code> 事务串行化与旧库迁移，并完成 30 轮并发复测。最终 151 / 152 通过，剩余一处轻微视觉问题。</p>
               </li>
             </ol>
           </div>
@@ -3161,7 +3074,7 @@
                 <span class="decision-num">01</span>
                 <span class="decision-domain">SCOPE · 范围边界</span>
               </div>
-              <h3>先冻结范围，明确什么不做</h3>
+              <h3>明确本版范围</h3>
               <p>把本阶段聚焦在桌面端 MVP 与核心组队闭环，防止 AI 在实现时过度发挥、引入失控复杂度。</p>
             </div>
             <div class="decision-rule">
@@ -3885,19 +3798,19 @@
           <article class="takeaway-card reveal-item">
             <div>
               <div class="takeaway-num">03</div>
-              <h3>分阶段冻结，而不是边写边改</h3>
-              <p>先把需求与设计收敛冻结，再让 AI 高效生成全栈代码；生成后再通过页面走查做聚焦微调，不把产品决策混进编码。</p>
+              <h3>先确认设计，再做出可运行版本</h3>
+              <p>人先确认业务规则和验收标准，Agent 据此开发、自测，并确认应用可以在本地运行，再交给人验收。</p>
             </div>
-            <div class="takeaway-formula">先冻结规格  →  一次成型  →  小步微调</div>
+            <div class="takeaway-formula">确认设计  →  开发和自测  →  本地运行</div>
           </article>
 
           <article class="takeaway-card reveal-item">
             <div>
               <div class="takeaway-num">04</div>
-              <h3>测试要形成闭环，而不是只出报告</h3>
+              <h3>修复后复测，再确认验收</h3>
               <p>发现 S2 并发重复申请后，继续完成根因分析、数据库唯一约束、事务串行化、旧库迁移、30/30 并发回归与报告更新。</p>
             </div>
-            <div class="takeaway-formula">暴露缺陷  →  底层兜底  →  回归验证达标</div>
+            <div class="takeaway-formula">反馈  →  修复  →  复测  →  验收</div>
           </article>
         </div>
 
